@@ -16,11 +16,11 @@ public class Sistema {
 
         this.usuarios.add(new Administrador(
                 "Administrador",
-                "admin@cashplan.com",
-                "admin123",
+                "admin@adm.com",
+                "adm123",
                 100000.0,
                 10000.0,
-                "ADM01"));
+                "adm1"));
     }
 
     public void iniciar() {
