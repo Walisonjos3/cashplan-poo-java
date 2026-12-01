@@ -3,7 +3,6 @@ import java.util.List;
 import java.util.Scanner;
 
 public class Sistema {
-    private static final double LIMITE_PADRAO = 4000.0;
 
     private final List<Usuario> usuarios;
     private Usuario usuarioLogado;
@@ -87,12 +86,12 @@ public class Sistema {
     private boolean cadastrarUsuario() {
         System.out.println("\n--- Cadastro de Usuario ---");
         System.out.print("Nome: ");
-        String nome = this.getScanner().nextLine();
+        String nome = this.scanner.nextLine();
 
         System.out.print("Email: ");
-        String email = this.getScanner().nextLine().trim();
+        String email = this.scanner.nextLine().trim();
 
-        for (Usuario u : this.getUsuarios()) {
+        for (Usuario u : this.usuarios) {
             if (u.getEmail().equalsIgnoreCase(email)) {
                 System.out.println("Ja existe um usuario cadastrado com esse email.");
                 return false;
@@ -100,21 +99,30 @@ public class Sistema {
         }
 
         System.out.print("Senha: ");
-        String senha = this.getScanner().nextLine();
+        String senha = this.scanner.nextLine();
 
         double saldoInicial;
+        double limiteOrcamento;
         try {
             System.out.print("Saldo inicial (ex: 1000.00): ");
-            saldoInicial = Double.parseDouble(this.getScanner().nextLine().trim().replace(",", "."));
+            saldoInicial = Double.parseDouble(this.scanner.nextLine().trim().replace(",", "."));
+
+            System.out.print("Limite de orcamento (ex: 4000.00): ");
+            limiteOrcamento = Double.parseDouble(this.scanner.nextLine().trim().replace(",", "."));
+
+            if (!Double.isFinite(saldoInicial) || !Double.isFinite(limiteOrcamento)) {
+                System.out.println("Valores numericos invalidos.");
+                return false;
+            }
         } catch (NumberFormatException e) {
-            System.out.println("Saldo inicial invalido.");
+            System.out.println("Saldo inicial ou limite de orcamento invalido.");
             return false;
         }
 
         try {
-            Usuario novoUsuario = new Usuario(nome, email, senha, LIMITE_PADRAO, saldoInicial);
-            this.getUsuarios().add(novoUsuario);
-            System.out.println("Usuario cadastrado com sucesso! Limite de orcamento: R$ " + String.format("%.2f", LIMITE_PADRAO));
+            Usuario novoUsuario = new Usuario(nome, email, senha, limiteOrcamento, saldoInicial);
+            this.usuarios.add(novoUsuario);
+            System.out.println("Usuario cadastrado com sucesso! Limite de orcamento: R$ " + String.format("%.2f", limiteOrcamento));
             return true;
         } catch (IllegalArgumentException e) {
             System.out.println("Erro no cadastro: " + e.getMessage());
