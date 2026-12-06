@@ -1,29 +1,32 @@
 # CASHPLAN
 
-Aplicação de consola desenvolvida em **Java** no âmbito da disciplina de Programação Orientada a Objetos (POO). O CASHPLAN permite cadastrar utilizadores, autenticá-los e registar lançamentos financeiros, gerando um relatório com o total movimentado.
+Aplicação de consola desenvolvida em **Java** no âmbito da disciplina de Programação Orientada a Objetos (POO), construída de forma **colaborativa em equipe**. O **CASHPLAN** permite cadastrar utilizadores, autenticá-los, gerenciar lançamentos financeiros (`Despesa` e `Receita`) com controle de limite de orçamento e status, e gerar relatórios (completo, mensal e anual), além de contar com perfil administrativo para gestão de utilizadores.
 
-> **Repositório:** `git@github.com:arturhenrique-dev/Reposit-rio-ofc-Trabalho-POO-JAVA.git`
+> **Repositório original da equipe:** `git@github.com:arturhenrique-dev/Reposit-rio-ofc-Trabalho-POO-JAVA.git`
 
 ---
 
 ## Índice
 
-1. [Visão geral](#visão-geral)
-2. [Conceitos de POO aplicados](#conceitos-de-poo-aplicados)
-3. [Arquitetura e diagrama de classes](#arquitetura-e-diagrama-de-classes)
-4. [Descrição das classes e interfaces](#descrição-das-classes-e-interfaces)
-5. [Fluxo de execução](#fluxo-de-execução)
-6. [Como compilar e executar](#como-compilar-e-executar)
-7. [Exemplo de utilização](#exemplo-de-utilização)
-8. [Regras de negócio e validações](#regras-de-negócio-e-validações)
-9. [Estado atual e limitações conhecidas](#estado-atual-e-limitações-conhecidas)
-10. [Registo de correções e melhorias](#registo-de-correções-e-melhorias)
-11. [Checklist de revisão](#checklist-de-revisão)
-12. [Autor](#autor)
+1. [Visão geral e colaboração](#visão-geral-e-colaboração)
+2. [Minhas contribuições no projeto (`Walisonjos3`)](#minhas-contribuições-no-projeto-walisonjos3)
+3. [Conceitos de POO aplicados](#conceitos-de-poo-aplicados)
+4. [Arquitetura e diagrama de classes](#arquitetura-e-diagrama-de-classes)
+5. [Descrição das classes e interfaces](#descrição-das-classes-e-interfaces)
+6. [Fluxo de execução](#fluxo-de-execução)
+7. [Como compilar e executar](#como-compilar-e-executar)
+8. [Exemplo de utilização](#exemplo-de-utilização)
+9. [Regras de negócio e validações](#regras-de-negócio-e-validações)
+10. [Estado atual e limitações conhecidas](#estado-atual-e-limitações-conhecidas)
+11. [Registo de correções e melhorias](#registo-de-correções-e-melhorias)
+12. [Checklist de revisão](#checklist-de-revisão)
+13. [Autores e equipe](#autores-e-equipe)
 
 ---
 
-## Visão geral
+## Visão geral e colaboração
+
+Este é um **projeto colaborativo** desenvolvido em equipe para a disciplina de POO em Java. Este fork reúne o projeto na minha conta para manter a participação visível no meu perfil junto com o detalhamento das classes, integrações e testes pelos quais fui responsável.
 
 | Item | Detalhe |
 |------|---------|
@@ -32,14 +35,26 @@ Aplicação de consola desenvolvida em **Java** no âmbito da disciplina de Prog
 | Entrada de dados | `Scanner` (`System.in`) |
 | Persistência | Em memória (os dados perdem-se ao encerrar o programa) |
 | Paradigma | Programação Orientada a Objetos |
+| Organização | `Main` como ponto de entrada (`sistema.iniciar()`) e `Sistema` coordenando o fluxo da aplicação |
 
 ### Funcionalidades
 
-- Cadastro de utilizadores (com bloqueio de e-mail duplicado)
-- Login com e-mail e senha
-- Registo de lançamentos financeiros (descrição e valor)
-- Relatório de lançamentos com data, descrição, valor e total
-- Logout
+- Cadastro de utilizadores com saldo inicial e limite de orçamento (bloqueando e-mails duplicados)
+- Login com e-mail e senha, além de validação de código de acesso para `Administrador`
+- Cadastro de lançamentos financeiros (`Despesa` e `Receita`) com código manual único e validação de dados
+- Listagem, confirmação, cancelamento e exclusão de lançamentos (`PENDENTE`, `CONFIRMADO`, `CANCELADO`)
+- Geração de relatórios financeiros (completo por status/dia da semana/balanço geral, mensal e anual)
+- Operações administrativas (listar e excluir utilizadores cadastrados) e logout
+
+---
+
+## Minhas contribuições no projeto (`Walisonjos3`)
+
+Como membro colaborador da equipe neste projeto, atuei diretamente nas seguintes entregas:
+
+- **Classes do núcleo de lançamentos e datas:** implementei e estruturei **`LancamentoFinanceiro`**, **`Despesa`**, **`Receita`** e **`DiaSemana`**, definindo atributos encapsulados, validações de entrada, controle de status (`confirmar()` e `cancelar()`), cálculo polimórfico de impacto no saldo (`calcularImpactoNoSaldo()`) e conversão de datas em dias da semana.
+- **Implementação e integração das classes na etapa de testes:** participei da implementação e integração das classes do sistema durante a fase de validação prática, assegurando a comunicação correta entre `Main`, `Sistema`, `ContaPlanejamento`, `RelatorioFinanceiro` e os lançamentos.
+- **Execução e roteiro de testes do sistema:** fui responsável por conduzir os testes funcionais da aplicação (cadastros, bloqueio de duplicidade, fluxo de despesas e receitas, relatórios completo/mensal/anual e ações administrativas) e elaborar o roteiro lógico de testes para apresentação.
 
 ---
 
@@ -47,22 +62,28 @@ Aplicação de consola desenvolvida em **Java** no âmbito da disciplina de Prog
 
 | Conceito | Onde aparece |
 |----------|--------------|
-| **Encapsulamento** | Atributos `private` em `Usuario` e `Administrador`, acedidos por getters |
-| **Herança** | `Administrador` estende `Usuario` |
+| **Encapsulamento** | Atributos `private` com validações em setters/métodos em `LancamentoFinanceiro`, `Usuario`, `Administrador`, `ContaPlanejamento` e `Sistema` |
+| **Abstração e Herança** | `LancamentoFinanceiro` (classe abstrata) estendida por `Despesa` e `Receita`; `Administrador` estendendo `Usuario` |
 | **Interface** | `Autenticavel`, implementada por `Usuario` e `Administrador` |
-| **Sobrescrita de métodos** | `Administrador.autenticar(String)` sobrescreve `Usuario.autenticar(String)` |
-| **Polimorfismo** | Um `Administrador` pode ser tratado como `Usuario` / `Autenticavel` |
-| **Coleções** | `List<Usuario>` em `Sistema` e `List<Lancamento>` (`ArrayList`) em `Usuario` |
-| **Tratamento de exceções** | `NumberFormatException` na leitura de opções e valores numéricos |
+| **Sobrescrita de métodos** | Implementação de `calcularImpactoNoSaldo()` em `Despesa` e `Receita`, e sobrescrita de `autenticar(String)` em `Administrador` |
+| **Polimorfismo** | Manipulação de coleções de `LancamentoFinanceiro` e `Usuario`, além da verificação de tipo (`instanceof Administrador`, `instanceof Despesa`) em tempo de execução |
+| **Enums e Coleções** | `DiaSemana`, `StatusLancamento` e coleções (`List` / `ArrayList` / `Collections.unmodifiableList`) |
+| **Tratamento de exceções** | Tratamento e lançamento de `IllegalArgumentException`, `IllegalStateException` e `NumberFormatException` |
 
 ---
 
 ## Arquitetura e diagrama de classes
 
-```
+```text
++-----------------------------------+
+|               Main                |
+|-----------------------------------|
+| + main(args : String[]) : void    | ---> instancia Sistema e chama sistema.iniciar()
++-----------------------------------+
+
             +-----------------------+
-            |  <<interface>>        |
-            |  Autenticavel         |
+            |     <<interface>>     |
+            |     Autenticavel      |
             |-----------------------|
             | + autenticar(senha)   |
             +-----------^-----------+
@@ -74,24 +95,42 @@ Aplicação de consola desenvolvida em **Java** no âmbito da disciplina de Prog
             | - nome                |
             | - email               |
             | - senha               |
-            | - lancamentos : List  |
+            | - conta               |
             |-----------------------|
             | + autenticar(senha)   |
             | + getNome()           |
             | + getEmail()          |
-            | + getLancamentos()    |
-            | + adicionarLancamento |
+            | + getConta()          |
             +-----------^-----------+
                         |
                         | extends
             +-----------+-----------+
-            |    Administrador      |
+            |     Administrador     |
             |-----------------------|
             | - codigoAcesso        |
             |-----------------------|
             | + autenticar(senha)   |  (override)
             | + getCodigoAcesso()   |
             +-----------------------+
+
+         +----------------------------------+
+         |     <<abstract>> Lancamento      |
+         |           Financeiro             |
+         |----------------------------------|
+         | - nome, descricao, codigo, valor |
+         | - data, diaSemana, status        |
+         |----------------------------------|
+         | + calcularImpactoNoSaldo()*      |
+         | + confirmar() / cancelar()       |
+         +-------^------------------^-------+
+                 |                  |
+           extends                  extends
+        +--------+-------+  +-------+--------+
+        |    Despesa     |  |    Receita     |
+        |----------------|  |----------------|
+        | - categoria    |  | - origem       |
+        | - taxaAdicional|  | - frequencia   |
+        +----------------+  +----------------+
 
   +----------------------------------------+
   |                Sistema                 |
@@ -101,144 +140,127 @@ Aplicação de consola desenvolvida em **Java** no âmbito da disciplina de Prog
   | - scanner : Scanner                    |
   |----------------------------------------|
   | + iniciar()                            |
-  | - realizarLogin()                      |
-  | - cadastrarUsuario()                   |
-  | - exibirMenuUsuario()                  |
+  | + realizarLogin()                      |
+  | + cadastrarUsuario()                   |
+  | - exibirMenuUsuarioComum()             |
+  | - exibirMenuAdministrador()            |
   | - cadastrarLancamento()                |
+  | - listarLancamentos()                  |
+  | - confirmarLancamento()                |
+  | - cancelarLancamento()                 |
+  | - excluirLancamento()                  |
   | - gerarRelatorios()                    |
+  | - listarUsuariosCadastrados()          |
+  | - excluirUsuario()                     |
   +----------------------------------------+
-        usa (1 .. *) Usuario  ->  possui (0 .. *) Lancamento
+        coordena Usuario -> ContaPlanejamento -> LancamentoFinanceiro / RelatorioFinanceiro
 ```
 
 ---
 
 ## Descrição das classes e interfaces
 
+### `Main` (Classe de inicialização)
+
+Ponto de entrada da aplicação (`public static void main(String[] args)`). Responsável apenas por instanciar `Sistema` e iniciar a execução com `sistema.iniciar()`, mantendo a separação entre inicialização e regras de coordenação.
+
+### `Sistema` (Classe coordenadora)
+
+Gerencia o ciclo de execução no terminal, mantendo a lista de utilizadores (incluindo o administrador padrão `admin@cashplan.com`), a sessão ativa (`usuarioLogado`) e o `Scanner`. Conduz os fluxos de login, cadastro, menus específicos para utilizador comum e administrador, operações sobre lançamentos e geração de relatórios.
+
 ### `Autenticavel` (Interface)
 
-Define o contrato de autenticação da aplicação.
+Define o contrato de autenticação da aplicação (`boolean autenticar(String senha)`).
 
-```java
-boolean autenticar(String senha);
-```
+### `Usuario` e `Administrador` (Classes de utilizador)
 
-Qualquer classe que implemente a interface deve fornecer a lógica de validação de senha.
+`Usuario` implementa `Autenticavel` e mantém os dados cadastrais e a sua `ContaPlanejamento`. `Administrador` estende `Usuario`, acrescentando `codigoAcesso` e sobrescrevendo `autenticar(String)`.
 
-### `Usuario` (Classe)
+### `LancamentoFinanceiro` (Classe abstrata — *contribuição de Walisonjos3*)
 
-Representa o utilizador do CASHPLAN e implementa `Autenticavel`.
+Classe base que concentra os atributos comuns (`nome`, `descricao`, `codigo`, `valor`, `data`, `diaSemana`, `status`), validações obrigatórias, transições de estado (`confirmar()` e `cancelar()`) e o contrato abstrato `calcularImpactoNoSaldo()`.
 
-- **Atributos privados:** `nome`, `email`, `senha`, `lancamentos` (`List<Lancamento>`, inicializada como `ArrayList`).
-- **`autenticar(String senha)`:** compara de forma segura a senha recebida com a armazenada.
-- **`getNome()`, `getEmail()`, `getLancamentos()`:** acesso de leitura aos dados.
-- **`adicionarLancamento(Lancamento lancamento)`:** regista um novo lançamento apenas se o objeto não for nulo.
+### `Despesa` e `Receita` (Classes filhas — *contribuição de Walisonjos3*)
 
-### `Administrador` (Classe)
+Especializam `LancamentoFinanceiro`: `Despesa` adiciona `categoria` e `taxaAdicional` (impacto negativo no saldo), enquanto `Receita` adiciona `origem` e `frequencia` (impacto positivo no saldo).
 
-Estende `Usuario` e implementa `Autenticavel`.
+### `DiaSemana` e `StatusLancamento` (Enums)
 
-- **Atributo privado:** `codigoAcesso`, exposto por `getCodigoAcesso()`.
-- **Construtor:** inicializa os dados herdados com `super(nome, email, senha)`.
-- **`autenticar(String senha)` (sobrescrito):** verifica primeiro se o parâmetro não é nulo e só depois delega a validação para `super.autenticar(senha)`.
+- **`DiaSemana`** *(contribuição de Walisonjos3)*: converte a data (`LocalDate`) do lançamento no dia da semana correspondente para exibição e agrupamento nos relatórios.
+- **`StatusLancamento`**: controla o ciclo de vida do lançamento (`PENDENTE`, `CONFIRMADO`, `CANCELADO`).
 
-### `Lancamento` (Classe)
+### `ContaPlanejamento` e `RelatorioFinanceiro`
 
-Representa um lançamento financeiro. Pela utilização no `Sistema`, guarda **data**, **descrição** e **valor**.
-
-> **A confirmar:** a descrição detalhada desta classe (atributos, construtores, validações) deve ser completada a partir do código-fonte.
-
-### `Sistema` (Classe)
-
-Coordena a execução interativa no terminal.
-
-- **Estado interno:** `List<Usuario> usuarios`, `Usuario usuarioLogado` e `Scanner`.
-- **`iniciar()`:** apresenta o menu principal (login, cadastrar utilizador, sair). Entradas não numéricas são tratadas com `NumberFormatException`.
-- **`realizarLogin()`:** pede e-mail e senha; percorre os utilizadores comparando o e-mail (ignorando maiúsculas/minúsculas) e chamando `autenticar`.
-- **`cadastrarUsuario()`:** recolhe nome, e-mail e senha; impede e-mail duplicado e adiciona um novo `Usuario` à lista.
-- **`exibirMenuUsuario()`:** menu do utilizador autenticado (cadastrar lançamento, gerar relatórios, logout). O logout limpa `usuarioLogado`.
-- **`cadastrarLancamento()`:** lê descrição e valor (aceita vírgula ou ponto como separador decimal), cria um `Lancamento` e associa-o ao utilizador com sessão iniciada.
-- **`gerarRelatorios()`:** percorre os lançamentos do utilizador autenticado, mostra data, descrição e valor (duas casas decimais) e o somatório total; informa quando não há lançamentos.
+Gerenciam o saldo, o limite de orçamento, o registo/cancelamento/exclusão de lançamentos (impedindo códigos duplicados) e a emissão dos relatórios completo, mensal e anual.
 
 ---
 
 ## Fluxo de execução
 
-```
-Início
+```text
+Main.main() -> sistema.iniciar()
   |
   v
-Menu principal ---- 1. Login ----------> realizarLogin()
-  |                                          |
-  |                                  sucesso? --não--> volta ao menu
-  |                                          |sim
-  |                                          v
-  |                                  Menu do utilizador
-  |                                   1. Cadastrar lançamento
-  |                                   2. Gerar relatórios
-  |                                   3. Logout (usuarioLogado = null)
+Menu principal ---- 1. Realizar login --------> realizarLogin()
+  |                                                  |
+  |                                        sucesso? --não--> volta ao menu
+  |                                                  |sim
+  |                                                  v
+  |                                    Menu do Utilizador / Administrador
+  |                                     1. Cadastrar lançamento (Despesa / Receita)
+  |                                     2. Listar lançamentos
+  |                                     3. Confirmar lançamento
+  |                                     4. Cancelar lançamento
+  |                                     5. Excluir lançamento
+  |                                     6. Gerar relatórios (Completo / Mensal / Anual)
+  |                                     7. Listar utilizadores (Admin)
+  |                                     8. Excluir utilizador (Admin)
+  |                                     0. Logout (usuarioLogado = null)
   |
-  +--------- 2. Cadastrar utilizador --> cadastrarUsuario()
+  +--------- 2. Cadastrar utilizador ---------> cadastrarUsuario()
   |
-  +--------- 3. Sair ------------------> encerra o programa
+  +--------- 0. Sair -------------------------> encerra o programa
 ```
 
 ---
 
 ## Como compilar e executar
 
-**Requisitos:** JDK 8 ou superior (recomendado JDK 17+).
+**Requisitos:** JDK 17 ou superior (devido ao uso de *switch expressions* e *pattern matching* com `instanceof`).
 
 ```bash
-# Clonar o repositório
-git clone git@github.com:arturhenrique-dev/Reposit-rio-ofc-Trabalho-POO-JAVA.git
+# Clonar este fork (ou o repositório original do grupo)
+git clone git@github.com:Walisonjos3/Reposit-rio-ofc-Trabalho-POO-JAVA.git
 cd Reposit-rio-ofc-Trabalho-POO-JAVA
 
-# Compilar (ajustar o caminho conforme a estrutura real do projeto)
-javac -d out src/*.java
+# Compilar os arquivos-fonte Java
+javac -d out $(find src -name "*.java")
 
-# Executar (substituir <ClassePrincipal> pela classe que contém o main)
-java -cp out <ClassePrincipal>
+# Executar a classe Main
+java -cp out Main
 ```
 
-> **A confirmar:** caminho dos ficheiros-fonte e nome da classe com o método `main`.
-
-Também é possível abrir o projeto numa IDE (IntelliJ IDEA, Eclipse, NetBeans ou VS Code) e executar a classe principal.
+Também é possível abrir o projeto numa IDE (IntelliJ IDEA, VS Code, Eclipse ou NetBeans) e executar a classe `Main`.
 
 ---
 
 ## Exemplo de utilização
 
+```text
+=== CASHPLAN ===
+1 - Realizar login
+2 - Cadastrar usuario
+0 - Sair
+Escolha uma opcao: 2
+
+--- Cadastro de Usuario ---
+Nome: Ana
+Email: ana@teste.com
+Senha: 123
+Saldo inicial (ex: 1000.00): 1000,00
+Limite de orcamento (ex: 4000.00): 600,00
+Usuario cadastrado com sucesso! Limite de orcamento: R$ 600,00
 ```
-===== CASHPLAN =====
-1 - Login
-2 - Cadastrar utilizador
-3 - Sair
-Opção: 2
-Nome: Maria
-E-mail: maria@email.com
-Senha: ****
-Utilizador cadastrado com sucesso!
-
-Opção: 1
-E-mail: maria@email.com
-Senha: ****
-Login efetuado!
-
-1 - Cadastrar lançamento
-2 - Gerar relatórios
-3 - Logout
-Opção: 1
-Descrição: Mercado
-Valor: 150,75
-Lançamento registado!
-
-Opção: 2
---- Relatório ---
-[data] Mercado ........ 150.75
-Total: 150.75
-```
-
-> Os textos acima são ilustrativos; ajustar às mensagens reais do programa.
 
 ---
 
@@ -247,42 +269,33 @@ Total: 150.75
 | # | Regra | Local |
 |---|-------|-------|
 | RN01 | Não é permitido cadastrar dois utilizadores com o mesmo e-mail | `Sistema.cadastrarUsuario()` |
-| RN02 | A comparação de e-mail no login ignora maiúsculas/minúsculas | `Sistema.realizarLogin()` |
-| RN03 | Só se adiciona lançamento se o objeto não for nulo | `Usuario.adicionarLancamento()` |
-| RN04 | O valor do lançamento aceita `,` ou `.` como separador decimal | `Sistema.cadastrarLancamento()` |
-| RN05 | Opções de menu não numéricas não interrompem o programa | `Sistema.iniciar()` |
-| RN06 | Administrador rejeita senha nula antes de validar | `Administrador.autenticar()` |
-| RN07 | O relatório apresenta valores com 2 casas decimais e o total | `Sistema.gerarRelatorios()` |
+| RN02 | A comparação de e-mail no login ignora maiúsculas/minúsculas e valida `codigoAcesso` para `Administrador` | `Sistema.realizarLogin()` |
+| RN03 | O código do lançamento deve ser maior que zero e único na conta | `LancamentoFinanceiro` / `ContaPlanejamento` |
+| RN04 | Lançamento `CANCELADO` não pode ser confirmado nem cancelado novamente | `LancamentoFinanceiro` |
+| RN05 | Entradas decimais aceitam `,` ou `.` como separador | `Sistema` |
+| RN06 | Opções de menu não numéricas são tratadas sem interromper a execução | `Sistema` |
+| RN07 | Administrador não pode excluir a própria conta enquanto estiver logado | `Sistema.excluirUsuario()` |
 
 ---
 
 ## Estado atual e limitações conhecidas
 
-Pontos identificados a partir da descrição do projeto, para servirem de ponto de partida em correções futuras:
-
 | ID | Ponto de atenção | Prioridade sugerida |
 |----|------------------|---------------------|
-| L01 | Os dados são guardados apenas em memória (sem ficheiro ou base de dados) | Média |
-| L02 | Confirmar se a senha é guardada em texto simples; o ideal é usar *hash* (ex.: SHA-256 com *salt* ou BCrypt) | Alta |
-| L03 | `Administrador.codigoAcesso` existe mas não parece ser validado em nenhum fluxo | Média |
-| L04 | O `Sistema` não indica onde um `Administrador` é criado/utilizado; cadastro cria apenas `Usuario` | Média |
-| L05 | Não há validação de formato de e-mail | Baixa |
-| L06 | Não há validação de valores negativos/zero em lançamentos, nem distinção entre receita e despesa | Média |
-| L07 | Não há opção para editar ou remover lançamentos | Baixa |
-| L08 | Relatório limitado a listagem + total (sem filtros por data, categoria ou saldo) | Baixa |
-| L09 | A classe `Sistema` concentra interface, leitura de dados e regras; pode ser dividida em camadas | Baixa |
-| L10 | Ausência de testes automatizados (JUnit) | Média |
+| L01 | Os dados são mantidos apenas em memória (sem ficheiro ou base de dados) | Média |
+| L02 | Senhas armazenadas em memória sem hash criptográfico (ex.: BCrypt / SHA-256 com *salt*) | Alta |
+| L03 | Ausência de suíte automatizada de testes unitários (JUnit) | Média |
+| L04 | Interface em modo consola (`Scanner`), sem interface gráfica ou API REST | Baixa |
 
 ---
 
 ## Registo de correções e melhorias
 
-Usar esta tabela para documentar cada alteração futura (acrescentar uma linha por correção).
-
 | Data | ID | Descrição da alteração | Classe(s) afetada(s) | Responsável | Estado |
 |------|----|------------------------|----------------------|-------------|--------|
-| AAAA-MM-DD | L02 | *(exemplo)* Aplicar hash às senhas | `Usuario` | — | Pendente |
-| | | | | | |
+| — | M01 | Implementação de `LancamentoFinanceiro`, `Despesa`, `Receita` e `DiaSemana` | `LancamentoFinanceiro`, `Despesa`, `Receita`, `DiaSemana` | Walisonjos3 | Concluído |
+| — | M02 | Separação de responsabilidades entre `Main` (inicialização) e `Sistema` (fluxo) | `Main`, `Sistema` | Equipe | Concluído |
+| — | M03 | Implementação/integração das classes na etapa de testes e execução dos testes funcionais | Classes do sistema | Walisonjos3 | Concluído |
 
 **Convenção de estados:** `Pendente` · `Em andamento` · `Concluído` · `Descartado`
 
@@ -290,20 +303,18 @@ Usar esta tabela para documentar cada alteração futura (acrescentar uma linha 
 
 ## Checklist de revisão
 
-Antes de cada entrega ou *commit* importante:
-
-- [ ] O projeto compila sem erros nem *warnings* relevantes
-- [ ] Todas as opções dos menus foram testadas (incluindo entradas inválidas e vazias)
-- [ ] Cadastro com e-mail duplicado é bloqueado
-- [ ] Login com senha errada e com e-mail inexistente falha corretamente
-- [ ] Valores com vírgula e com ponto são aceites no lançamento
-- [ ] Relatório sem lançamentos mostra a mensagem apropriada
-- [ ] Logout limpa a sessão (`usuarioLogado = null`)
-- [ ] Atributos continuam `private`, com acesso por métodos
-- [ ] README atualizado com as alterações feitas
+- [x] `Main` apenas instancia `Sistema` e executa `sistema.iniciar()`
+- [x] Classes `LancamentoFinanceiro`, `Despesa`, `Receita` e `DiaSemana` implementadas e testadas
+- [x] Cadastro de utilizadores, bloqueio de e-mail/código duplicado e controle de status validados
+- [x] Relatórios completo, mensal e anual testados
+- [x] Fluxo administrativo (listar e excluir utilizador) validado
+- [x] Participação colaborativa e responsabilidades documentadas no `README.md`
 
 ---
 
-## Autor
+## Autores e equipe
 
-Desenvolvido por **arturhenrique-dev**, **Walisonjos3** e **diogeniscandeia-create** como trabalho de Programação Orientada a Objetos em Java.
+Projeto desenvolvido de forma **colaborativa** por:
+- **arturhenrique-dev**
+- **Walisonjos3** — responsável pelo desenvolvimento de `LancamentoFinanceiro`, `DiaSemana`, `Despesa` e `Receita`, pela implementação/integração das classes na fase de testes e pela condução dos testes do sistema.
+- **diogeniscandeia-create**
