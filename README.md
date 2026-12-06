@@ -306,4 +306,4 @@ Antes de cada entrega ou *commit* importante:
 
 ## Autor
 
-Desenvolvido por **arturhenrique-dev** como trabalho de Programação Orientada a Objetos em Java.
+Desenvolvido por **arturhenrique-dev**, **Walisonjos3**, **diogeniscandeia-create** como trabalho de Programação Orientada a Objetos em Java.
